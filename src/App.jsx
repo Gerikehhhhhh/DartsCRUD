@@ -1,35 +1,31 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import schoolLogo from './assets/kando.jpg'
-import './App.css'
+import { Routes, Route, NavLink } from 'react-router-dom';
+import { SakkLista } from './pages/SakkLista';
+import { EgySakk } from './pages/EgySakk';
+import { UjSakk } from './pages/UjSakk';
+import { ModSakk } from './pages/ModSakk';
+import { DelSakk } from './pages/DelSakk';
+import './App.css';
 
 export const App = () => {
-  const [count, setCount] = useState(0)
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-        <a href="https://www.kkszki.hu" target="_blank"><img src={schoolLogo} alt="Iskola logó" width="200" /></a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          a számláló állása: {count}
-        </button>
-        <p>
-          Módosítsd az <code>src/App.jsx</code>-t és mentsd le, hogy tesztelhesd a HMR-t!
-        </p>
-      </div>
-      <p className="read-the-docs">
-         Kattints a React, a Kandó, vagy a Vite logókra, további információkért!
-      </p>
+    <nav className="d-flex gap-4 p-3 fs-3">
+    <NavLink to="/" className="nav-link">
+    <i className="bi bi-house-door-fill me-2"></i> Sakkozók
+    </NavLink>
+        <NavLink to="/new-chess" className="nav-link">
+    <i className="bi bi-info-circle-fill me-2"></i> Új sakkozó
+    </NavLink>
+
+    </nav>
+    <Routes>
+      <Route path="/chess/:chessId" element={<EgySakk />} />
+      <Route path="/" element={<SakkLista />} />
+      <Route path="/new-chess" element={<UjSakk />} />
+      <Route path="/mod-chess/:chessId" element={<ModSakk />} />
+      <Route path="/del-chess/:chessId" element={<DelSakk />} />
+    </Routes>
     </>
   )
 };
